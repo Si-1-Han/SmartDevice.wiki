@@ -7,4 +7,4 @@
  [내장 LED 제어하기](https://github.com/Si-1-Han/SmartDevice/wiki/2%EC%A3%BC%EC%B0%A8_ESP32-%EC%97%B0%EA%B2%B0,-%EB%82%B4%EC%9E%A5-LED-%EC%A0%90%EB%A9%B8-%EC%8B%A4%EC%8A%B5)
 
 # 3주차
- [ESP32 입출력] (https://github.com/Si-1-Han/SmartDevice/wiki/3%EC%A3%BC%EC%B0%A8_ESP32_GPIO%EC%9E%85%EC%B6%9C%EB%A0%A5)
+ [ESP32 입출력](https://github.com/Si-1-Han/SmartDevice/wiki/3%EC%A3%BC%EC%B0%A8_ESP32_GPIO%EC%9E%85%EC%B6%9C%EB%A0%A5)
