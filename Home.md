@@ -10,4 +10,4 @@
  [ESP32 입출력](https://github.com/Si-1-Han/SmartDevice/wiki/3%EC%A3%BC%EC%B0%A8_ESP32_GPIO%EC%9E%85%EC%B6%9C%EB%A0%A5)
 
 # 4주차
- [블루투스 송수신 기능을 활용한 입출력] (
+ [블루투스 송수신 기능을 활용한 입출력](https://github.com/Si-1-Han/SmartDevice/wiki/4%EC%A3%BC%EC%B0%A8_%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%EA%B8%B0%EB%8A%A5%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%9C-%EC%9E%85%EC%B6%9C%EB%A0%A5)
