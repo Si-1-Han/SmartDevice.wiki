@@ -21,4 +21,4 @@
 ---
 
 # 5주차
- [WiFi와 Web Server를 활용한 실습]
+ [WiFi와 Web Server를 활용한 실습](https://github.com/Si-1-Han/SmartDevice/wiki/WiFi%EC%99%80-Web-Server%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EC%8B%A4%EC%8A%B5)
