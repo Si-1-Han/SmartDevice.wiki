@@ -22,3 +22,8 @@
 
 # 5주차
  [WiFi와 Web Server를 활용한 실습](https://github.com/Si-1-Han/SmartDevice/wiki/WiFi%EC%99%80-Web-Server%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-%EC%8B%A4%EC%8A%B5)
+
+---
+
+# 7주차
+ [Web server를 활용한 내부 LED 점등](https://github.com/Si-1-Han/SmartDevice/wiki/7%EC%A3%BC%EC%B0%A8_Web%EC%84%9C%EB%B2%84%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-%EB%82%B4%EB%B6%80-LED-%EC%A0%90%EB%93%B1)
