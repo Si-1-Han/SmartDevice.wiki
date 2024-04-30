@@ -31,4 +31,4 @@
 ---
 
 # 8주차
- [DH11 온습도 표시 웹 서버]
+ [DH11 온습도 표시 웹 서버](https://github.com/Si-1-Han/SmartDevice/wiki/8%EC%A3%BC%EC%B0%A8_DH11-%EC%98%A8%EC%8A%B5%EB%8F%84-%ED%91%9C%EC%8B%9C-%EC%9B%B9-%EC%84%9C%EB%B2%84)
