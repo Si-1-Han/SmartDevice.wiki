@@ -32,3 +32,8 @@
 
 # 8주차
  [DH11 온습도 표시 웹 서버](https://github.com/Si-1-Han/SmartDevice/wiki/8%EC%A3%BC%EC%B0%A8_DH11-%EC%98%A8%EC%8A%B5%EB%8F%84-%ED%91%9C%EC%8B%9C-%EC%9B%B9-%EC%84%9C%EB%B2%84)
+
+---
+
+# 9주차
+ [MQTT를 활용한 IOT 서비스 구성](https://github.com/Si-1-Han/SmartDevice/wiki/9%EC%A3%BC%EC%B0%A8_MQTT%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-IOT%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B5%AC%EC%84%B1)
