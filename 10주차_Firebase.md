@@ -11,9 +11,32 @@
 
 ---
 
-# Firebase
+# Firebase 란?
+
+![1-4-1](https://github.com/Si-1-Han/SmartDevice/assets/80450515/eb043ef2-2867-411e-a0cd-5a339ebb42fc)
+
+Firebase는 구글의 모바일 앱 개발 플랫폼이다. 여기에는 엔드투엔드 개발 환경, 앱 개발 시간 단축, 확장 가능한 인프라가 포함된다. Firebase는 웹 및 모바일 애플리케이션 구축을 위한 백엔드 플랫폼이다.
+
+[원래 채팅 도구](https://en.wikipedia.org/wiki/Firebase)는 Google이 2014년에 인수하기 전에 인증 및 호스팅을 통해 실시간 데이터베이스가 되었습니다. Google이 Twitter에서 Fabric을 인수하기 전에 클라우드 메시징, 서버리스 컴퓨팅, 광고 및 분석으로 확장되어 Cloud Firestore를 출시하여 이러한 기술을 "서비스형 백엔드"(BaaS) 오퍼링에 통합했다. Firebase는 Apple, Android, JavaScript, C++ 등을 위한 SDK를 제공하여 프론트엔드 개발에 집중하면서 백엔드에서 인프라를 쉽게 확장할 수 있는 플랫폼이다.
+
+Firebase는 전통적인 방법론보다 개발자에게 세 가지 주요 이점을 제공한다.
+
+* **보다 간편한 애플리케이션 구축**
+* **보다 간편한 애플리케이션 릴리스 및 모니터링**
+* **사용자 참여 및 애플리케이션 프로모션을 쉽게 추적**
+
+이 플랫폼에 의존하는 개발자는 직접 개발해야 하는 서비스에 액세스할 수 있으며 이를 통해 강력한 애플리케이션 경험을 제공하는 데 집중할 수 있다.
+
+---
+
+## Firebase의 핵심 기능
+
+Firebase의 핵심 기능에는 데이터베이스 관리, 파일 스토리지, 클라우드 코드, 분석, 확장 가능한 호스팅 및 머신 러닝이 포함된다. 클라우드 호스팅 서비스이므로 개발자는 백엔드 코딩 없이 거의 전적으로 온디맨드 확장을 수행할 수 있다.
+
+Firebase는 Google Cloud에 기반한 NoSQL 실시간 데이터베이스를 사용한다. 위에 나열된 이러한 서비스는 클라우드에서 호스팅되며, 많은 서비스가 앱이 직접 액세스할 수 있는 백엔드 기술에 의존한다. API 끝점 및 미들웨어가 데이터베이스를 질의할 필요가 없으므로 구별이 중요한다. 대신 Firebase 콘솔은 관리 액세스를 제공하며 개발자는 프론트엔드의 애플리케이션 개발에 중점을 둔다.
 
 
+Firebase는 개발자가 네이티브 모바일 애플리케이션과 달리 일반적으로 크로스 플랫폼으로 알려진 iOS, Android 및 Web용 애플리케이션을 구축할 수 있도록 지원한다. 개발자는 React Native, Flutter 및 JavaScript와 같은 인기 있는 모바일 언어용 SDK를 사용하여 iOS 및 Android 장치에서 한 번 실행된 니어 네이티브 모바일 애플리케이션을 구축한다. 웹 지향적이지만 모바일 장치에서도 렌더링되지만 플랫폼 간 개발 SDK의 모든 기능이 아닌 PWA(Progressive Web Applications)와 이와 대조된다.
 
 ---
 
@@ -678,4 +701,9 @@ firebase init 명령어를 입력하고, **Are you ready to proceed? ** 라는 �
 ![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/f7854c2f-b93a-4be8-b528-db227e8021c4)
 
 **firebase deploy** 명령어를 입력해주면 웹 앱 호스팅이 시작된다.
+
+Hosting URL에 적혀 있는 주소를 입력하고 들어가면 정상적으로 호스팅되고 있다는 것을 확인할 수 있다.
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/18652bbf-5d8d-4314-a435-a12deb87e753)
+
 
