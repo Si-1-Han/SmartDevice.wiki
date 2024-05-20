@@ -37,3 +37,8 @@
 
 # 9주차
  [MQTT를 활용한 IOT 서비스 구성](https://github.com/Si-1-Han/SmartDevice/wiki/9%EC%A3%BC%EC%B0%A8_MQTT%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-IOT%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B5%AC%EC%84%B1)
+
+---
+
+# 10주차
+ [Firebase를 활용한 ](https://github.com/Si-1-Han/SmartDevice/wiki/10%EC%A3%BC%EC%B0%A8_Firebase)
