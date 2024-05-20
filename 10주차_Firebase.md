@@ -6,8 +6,8 @@
 + 내부 LED 점등
 + 빛 감지 센서
 + 빛 센서값 데이터 로깅
-+
-+
++ 빛 센서의 변화량을 실시간으로 표시해 주는 앱
++ Firebase 웹 앱 호스팅
 
 ---
 
@@ -444,4 +444,238 @@ void loop() {
 
 위에서 실습했던 **ESP32-LIGHT-SENSOR** 프로젝트의 메인 화면에 있는 웹 아이콘 **</>**를 클릭한다.
 
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/41ed14c7-4e77-4512-8b0b-94d18845cf97)
+
+앱 닉네임은 Light-Sensor-Web-App 로 설정한다.
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/555d405b-07dd-4dfe-85bb-13b5e1463f11)
+
+**<script> 태그 사용**을 체크하고 우측 하단의 클립보드로 복사 버튼을 눌러 스크립트를 복사해 놓는다. 이 스크립트는 html파일 작성시에 사용된다.
+
+---
+
+## 코드
+
+```HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>ESP 데이터 기록 Firebase 앱</title>
+    <style>
+        #chart_div {
+            width: 1200px;
+            height: 500px;
+        }
+
+        #gauge_div {
+            height: 300px;
+        }
+
+        div {
+            display: table;
+            margin-right: auto;
+            margin-left: auto;
+        }
+    </style>
+    <!-- Firebase SDK 포함 -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+
+    <!-- 필요한 Firebase 기능만 포함 -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script>
+    // 웹 앱의 Firebase 구성
+    const firebaseConfig = {
+        apiKey: "AIzaSyDHkqJKPH2Bdd23cA65TVSJvoREmomBJ_U",
+        authDomain: "esp32-light-sensor-1dba9.firebaseapp.com",
+        databaseURL: "https://esp32-light-sensor-1dba9-default-rtdb.firebaseio.com/",
+        projectId: "esp32-light-sensor-1dba9",
+        storageBucket: "esp32-light-sensor-1dba9.appspot.com",
+        messagingSenderId: "833883897042",
+        appId: "1:833883897042:web:656e64c1bd6390bf13810b"
+    };
+
+    // Firebase 초기화
+    firebase.initializeApp(firebaseConfig);
+
+    // 인증과 데이터베이스 참조 생성
+    const auth = firebase.auth();
+    const db = firebase.database();
+    </script>
+</head>
+<body>
+    <!-- 차트를 위한 컨테이너 -->
+    <div>
+        <div id="chart_div"></div>
+    </div>
+    <div>
+        <div id="gauge_div"></div>
+    </div>
+    <script type="text/javascript"
+            src="https://www.gstatic.com/charts/loader.js"></script>
+    <script>
+        // 현재 차트 패키지 로드
+        google.charts.load('current', {
+        packages: ['corechart', 'line', 'gauge'],
+        });
+		    // API가 로드되었을 때 콜백 함수 설정
+    google.charts.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+    // 기본 값으로 데이터 객체 생성
+    let data = google.visualization.arrayToDataTable([
+    ['Time', 'Light Sensor'],
+    ["00:00", 0],
+    ]);
+
+    let gauge_data = google.visualization.arrayToDataTable([
+    ['Light Sensor'],
+    [0],
+    ]);
+
+    // 제목, 색상 등이 포함된 옵션 객체 생성
+    let options = {
+    max: 2048, //4096,
+    hAxis: {
+    //textPosition: 'none',
+    },
+    vAxis: {
+
+    },
+    };
+
+    // 차트 그리기
+    let chart = new google.visualization.LineChart(
+    document.getElementById('chart_div')
+    );
+    chart.draw(data, options);
+
+    let gauge_chart = new google.visualization.Gauge(
+        document.getElementById('gauge_div')
+    );
+    gauge_chart.draw(gauge_data, options);
+
+    // 데이터베이스 경로
+    var dbPath = 'room1';
+
+    // 데이터베이스 참조
+    var dbRef = firebase.database().ref(dbPath);
+
+    // 표시할 최대 데이터 행 수
+    let maxDatas = 50;
+
+    // 최신 측정값 가져와서 차트에 표시 (표시되는 측정값 수는 chartRange 값에 해당)
+    dbRef.orderByKey().limitToLast(maxDatas).on('child_added', snapshot =>{
+    var jsonData = snapshot.toJSON(); // 예: {lightsensor: 2502, timestamp:1641317355}
+
+    // 값 저장
+    var lightsensor = Number(jsonData.lightsensor);
+    var timestamp = epochToDateTime(jsonData.timestamp);
+
+    // 차트에 값 표시
+    if (data.getNumberOfRows() > maxDatas) {
+    data.removeRows(0, data.getNumberOfRows() - maxDatas);
+    }
+    data.addRow([timestamp, lightsensor]);
+    chart.draw(data, options);
+
+    gauge_data.setValue(0, 0, lightsensor);
+    gauge_chart.draw(gauge_data, options);
+    });
+    }
+    // 에포크 Time을 JavaScript Date 객체로 변환
+    function epochToJsDate(epochTime){
+    return new Date(epochTime*1000);
+    }
+
+    // Time을 사람이 읽을 수 있는 형식 (HH:MM)으로 변환
+    function epochToDateTime(epochTime) {
+    var epochDate = new Date(epochToJsDate(epochTime));
+    var dateTime =
+    ("00" + epochDate.getHours()).slice(-2) +
+    ":" +
+    ("00" + epochDate.getMinutes()).slice(-2);
+    return dateTime;
+    }
+    </script>
+</body>
+</html>
+```
+
+**<script>**부분을 위에서 앱 등록 시 복사한 스크립트의 내용에 맞게 변경해주면 된다.
+
+---
+
+## 실습결과
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/7e7e0337-00c4-4e4d-8cb7-d6b69a8884d5)
+
+index.html 파일을 열어 보면, json파일 형식으로 출력되던 값이 시각적으로 변환되는 것을 확인할 수 있다.
+
+---
+
+# Firebase 웹 앱 호스팅
+
+## Firebase CLI 설치하기
+
+https://firebase.google.com/docs/cli?hl=ko 에서 cli 실행 파일을 다운로드 받을 수 있다. C:// 드라이브의 영문 폴더에 다운로드 받아야 한다.
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/e19953b0-a390-4400-8eb5-a3a729f526cf)
+
+**Windows용 Firebase CLI 바이너리**를 클릭하여 다운로드 받는다.
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/21a91150-c65c-4e45-abf3-6ada8773fdf5)
+
+**추가 정보**를 클릭한 뒤 **실행** 버튼을 눌러 앱을 시작한다.
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/6c29d4b1-5cdd-4c6e-8a79-fa8a9fb2688b)
+
+Allow Firebase to collect CLI and Emulator Suite usage and error reporting information? 라는 질문에 y를 눌러 대답해주면 로그인 창으로 이동한다.
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/ba05ff61-574b-47bb-94c7-194351f6a7a0)
+
+브라우저 창에서 로그인을 완료하면 위와 같은 창이 뜨면서 Firebase 프롬프트가 활성화된다.
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/cddfab8e-8e46-4bcc-8434-ec2c190fc73d)
+
+cd 를 입력하면 현재 폴더를 확인하거나 지정한 폴더로 이동 가능하다.
+
+d: 를 입력하여 d:\ 드라이브로 이동한 뒤 미리 d:\ 드라이브에 만들어 둔 project 파일로 이동하여 mkdir project를 입력하면 해당 폴더에 project폴더를 만들 수 있다.
+
+firebase projects:list 명령어를 실행하면 Firebase 프로젝트 리스트를 확인 할 수 있다.
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/4d43e816-9dfb-4276-986a-b2ebd7bcf68b)
+
+firebase init 명령어를 입력하고, **Are you ready to proceed? ** 라는 질문에 y로 대답해주게 되면 6개의 인스턴스가 출력된다.
+
+그 중에서 ( )Hosting: Configure files for Firebase Hosting and (optionally) set up GitHub Action deploys
+
+이 인스턴스에 화살표 키를 눌러 이동한 뒤 스페이스를 눌러 체크하고 엔터를 누르면 다음과 같은 창이 뜬다.
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/b28b98de-ec69-4cbf-8016-46e85267f717)
+
+여기서 **Use an existing project**를 선택한다.
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/8d79ce26-d68e-451f-a4bc-216ace2e4dd5)
+
+화살표 키로 **ESP32-LIGHT-SENSOR**를 선택 후 엔터를 누른다.
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/0dd1a993-77ac-435b-8958-dbdded832472)
+
+이후의 추가적인 질문 3개는 엔터를 3번 눌러 주면 기본값으로 설정되고 초기화가 완료된다.
+
+이전 실습에서 작성했던 index.html을 해당 프로젝트의 폴더로 복사해주면 끝이다.
+
+---
+
+## Firebase 프로젝트에 배포하기
+
+![image](https://github.com/Si-1-Han/SmartDevice/assets/80450515/f7854c2f-b93a-4be8-b528-db227e8021c4)
+
+**firebase deploy** 명령어를 입력해주면 웹 앱 호스팅이 시작된다.
 
