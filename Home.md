@@ -41,4 +41,4 @@
 ---
 
 # 10주차
- [Firebase를 활용한 ](https://github.com/Si-1-Han/SmartDevice/wiki/10%EC%A3%BC%EC%B0%A8_Firebase)
+ [Firebase](https://github.com/Si-1-Han/SmartDevice/wiki/10%EC%A3%BC%EC%B0%A8_Firebase)
