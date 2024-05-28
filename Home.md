@@ -46,4 +46,4 @@
 ---
 
 # 11주차
- [아두이노 클라우드와 NTP서버](https://github.com/Si-1-Han/SmartDevice/wiki/11%EC%A3%BC%EC%B0%A8_%EC%95%84%EB%91%90%EC%9D%B4%EB%85%B8-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EC%99%80-NTP-%EC%84%9C%EB%B2%84)
+ [아두이노 클라우드와 NTP 서버](https://github.com/Si-1-Han/SmartDevice/wiki/11%EC%A3%BC%EC%B0%A8_%EC%95%84%EB%91%90%EC%9D%B4%EB%85%B8-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EC%99%80-NTP-%EC%84%9C%EB%B2%84)
