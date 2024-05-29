@@ -51,4 +51,4 @@
 ---
 
 # 13주차
- [공공 데이터 활용]
+ [공공 데이터 활용](https://github.com/Si-1-Han/SmartDevice/wiki/13%EC%A3%BC%EC%B0%A8_%EA%B3%B5%EA%B3%B5-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%99%9C%EC%9A%A9)
