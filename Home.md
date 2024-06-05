@@ -56,5 +56,5 @@
 ---
 
 # 14주차
- [카카오톡으로 토양센서값 전송하기]
+ [카카오톡으로 토양센서값 전송하기](https://github.com/Si-1-Han/SmartDevice/wiki/14%EC%A3%BC%EC%B0%A8_%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%86%A1%EC%9C%BC%EB%A1%9C-%ED%86%A0%EC%96%91-%EC%84%BC%EC%84%9C%EA%B0%92-%EC%A0%84%EC%86%A1%ED%95%98%EA%B8%B0)
 
